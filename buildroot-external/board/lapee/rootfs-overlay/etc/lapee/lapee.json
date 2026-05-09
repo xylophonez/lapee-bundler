@@ -1,5 +1,39 @@
 {
     "render_index_page": false,
+    "http-client-prefer-ipv4": true,
+    "load-remote-devices": true,
+    "trusted-device-signers": [
+        "aYDOU6kEcE3lK7aA-gTmUKHTbLlQnZZXWpv1_i_Uq1U"
+    ],
+    "name-resolvers": [
+        {
+            "ao-payment@1.0": "Vf190mgH86Ztvf5neC40YHj0VMd_vplvgputIlgDWDI",
+            "arweave-byte-pricing@1.0": "RRBJTCTh876pySmAGOUJMxLFZyxVoip_iwqT8aFwEBY",
+            "bundler-settlement@1.0": "Am-cCJXpiODIbR06y_bKImhhViG4eizmxFJUd542TBQ",
+            "pricing-router@1.0": "WARNf0In8VrKyG9nTsZSmZfPoNPTT4hiA0V_SiuDakc",
+            "process-ledger@1.0": "0q8UmxYoYbCXwbOaLTVsE_bZBYmgdkd9a9oYPKTrWPI",
+            "simple-oracle@1.0": "m6_TymFsglHweiPPQ3E-xapD_vxxAmMxXdmEg18agoY"
+        },
+        {"device": "arweave@2.9"},
+        {"device": "b32-name@1.0"},
+        "G_gb7SAgogHMtmqycwaHaC6uC-CZ3akACdFv5PUaEE8~json@1.0/deserialize&target=data"
+    ],
+    "simple-pay-price": 0,
+    "arweave-byte-price": "dynamic",
+    "metering-rates": {
+        "beam-reductions": 0
+    },
+    "bundler-max-items": 1000,
+    "bundler-max-bundle-dispatch-delay": 2000,
+    "arweave-mempool-copycat-on-bundle-complete": true,
+    "arweave-mempool-progress": true,
+    "router-opts": {
+        "offered": [
+            {"template": "/.*~process@1.0/.*", "price": 1},
+            {"template": "/~bundler@1.0/tx", "price": 0},
+            {"template": "/~bundler@1.0/item", "price": 0}
+        ]
+    },
     "on": {
         "start": {
             "device": "tpm@2.0a",
@@ -30,6 +64,7 @@
         {"name": "flat@1.0", "module": "dev_codec_flat", "ao-types": "module=\"atom\""},
         {"name": "genesis-wasm@1.0", "module": "dev_genesis_wasm", "ao-types": "module=\"atom\""},
         {"name": "gzip@1.0", "module": "dev_gzip", "ao-types": "module=\"atom\""},
+        {"name": "greenzone@1.0", "module": "dev_green_zone", "ao-types": "module=\"atom\""},
         {"name": "green-zone@1.0", "module": "dev_green_zone", "ao-types": "module=\"atom\""},
         {"name": "httpsig@1.0", "module": "dev_codec_httpsig", "ao-types": "module=\"atom\""},
         {"name": "http-auth@1.0", "module": "dev_codec_http_auth", "ao-types": "module=\"atom\""},
@@ -43,6 +78,7 @@
         {"name": "lookup@1.0", "module": "dev_lookup", "ao-types": "module=\"atom\""},
         {"name": "lua@5.3a", "module": "dev_lua", "ao-types": "module=\"atom\""},
         {"name": "manifest@1.0", "module": "dev_manifest", "ao-types": "module=\"atom\""},
+        {"name": "metering@1.0", "module": "dev_metering", "ao-types": "module=\"atom\""},
         {"name": "message@1.0", "module": "dev_message", "ao-types": "module=\"atom\""},
         {"name": "meta@1.0", "module": "dev_meta", "ao-types": "module=\"atom\""},
         {"name": "monitor@1.0", "module": "dev_monitor", "ao-types": "module=\"atom\""},
@@ -72,6 +108,12 @@
         {"name": "wasi@1.0", "module": "dev_wasi", "ao-types": "module=\"atom\""},
         {"name": "wasm-64@1.0", "module": "dev_wasm", "ao-types": "module=\"atom\""},
         {"name": "whois@1.0", "module": "dev_whois", "ao-types": "module=\"atom\""},
+        {"name": "ao-payment@1.0", "module": "Vf190mgH86Ztvf5neC40YHj0VMd_vplvgputIlgDWDI"},
+        {"name": "arweave-byte-pricing@1.0", "module": "RRBJTCTh876pySmAGOUJMxLFZyxVoip_iwqT8aFwEBY"},
+        {"name": "bundler-settlement@1.0", "module": "Am-cCJXpiODIbR06y_bKImhhViG4eizmxFJUd542TBQ"},
+        {"name": "pricing-router@1.0", "module": "WARNf0In8VrKyG9nTsZSmZfPoNPTT4hiA0V_SiuDakc"},
+        {"name": "process-ledger@1.0", "module": "0q8UmxYoYbCXwbOaLTVsE_bZBYmgdkd9a9oYPKTrWPI"},
+        {"name": "simple-oracle@1.0", "module": "m6_TymFsglHweiPPQ3E-xapD_vxxAmMxXdmEg18agoY"},
         {"name": "tpm@2.0a", "module": "dev_tpm2", "ao-types": "module=\"atom\""},
         {"name": "tpm-interpret@1.0", "module": "dev_tpm_interpret", "ao-types": "module=\"atom\""},
         {"name": "system@1.0", "module": "dev_system", "ao-types": "module=\"atom\""}

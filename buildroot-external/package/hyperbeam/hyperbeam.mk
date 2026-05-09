@@ -166,6 +166,10 @@ HYPERBEAM_C_NATIVE_COMPAT_FLAGS = \
 
 HYPERBEAM_BUILD_ENV = \
 	PATH=$(@D)/.lapee-build:$(HOST_DIR)/bin:/home/builder/.cargo/bin:$(BR_PATH) \
+	__CARGO_TEST_CHANNEL_OVERRIDE_DO_NOT_USE_THIS="nightly" \
+	CARGO_UNSTABLE_HOST_CONFIG="true" \
+	CARGO_UNSTABLE_TARGET_APPLIES_TO_HOST="true" \
+	CARGO_TARGET_APPLIES_TO_HOST="false" \
 	LAPEE_REAL_CC="$(TARGET_CC)" \
 	LAPEE_REAL_CXX="$(TARGET_CXX)" \
 	CC="$(@D)/.lapee-build/cc-filter" \
